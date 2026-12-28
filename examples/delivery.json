@@ -1,0 +1,19 @@
+{
+  "discount": 0.9,
+  "states": {
+    "depot": {
+      "load": [{"probability": 1.0, "next_state": "ready", "reward": -1}],
+      "wait": [{"probability": 1.0, "next_state": "depot", "reward": 0}]
+    },
+    "ready": {
+      "express": [
+        {"probability": 0.6, "next_state": "delivered", "reward": 10},
+        {"probability": 0.4, "next_state": "ready", "reward": -2}
+      ],
+      "standard": [{"probability": 1.0, "next_state": "delivered", "reward": 7}]
+    },
+    "delivered": {
+      "stay": [{"probability": 1.0, "next_state": "delivered", "reward": 0}]
+    }
+  }
+}
